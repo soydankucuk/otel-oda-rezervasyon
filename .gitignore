@@ -1,0 +1,18 @@
+# Bagimliliklar
+node_modules/
+
+# Derleme ciktilari
+dist/
+build/
+coverage/
+
+# Gizli bilgiler
+.env
+.env.*
+!.env.example
+
+# Sistem / editor
+.DS_Store
+.vscode/
+.idea/
+*.log
