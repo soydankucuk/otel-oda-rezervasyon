@@ -2,6 +2,8 @@
 // Sunucuyu baslatma isi server.js'de; boylece testler uygulamayi port acmadan kullanabilir.
 const express = require('express');
 const cors = require('cors');
+const { ValidationError, UniqueConstraintError, ForeignKeyConstraintError } = require('sequelize');
+const authRoutes = require('./routes/auth');
 
 const app = express();
 
@@ -13,6 +15,8 @@ app.get('/api/health', (req, res) => {
   res.status(200).json({ status: 'ok' });
 });
 
+app.use('/api/auth', authRoutes);
+
 // Tanimsiz adresler icin 404
 app.use((req, res) => {
   res.status(404).json({ error: 'Kaynak bulunamadı' });
@@ -21,8 +25,27 @@ app.use((req, res) => {
 // Beklenmeyen hatalar icin tek merkezden 500 yaniti
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {
+  // Bozuk JSON govdesi
+  if (err.type === 'entity.parse.failed') {
+    return res.status(400).json({ error: 'Geçersiz JSON' });
+  }
+  // Benzersizlik ihlali (ornegin ayni oda numarasi ikinci kez)
+  if (err instanceof UniqueConstraintError) {
+    return res.status(409).json({ error: 'Bu kayıt zaten mevcut' });
+  }
+  // Iliskili kayit varken silme (ornegin odasi olan oda tipi) ya da olmayan bir kayda baglama
+  if (err instanceof ForeignKeyConstraintError) {
+    return res.status(409).json({ error: 'İlişkili kayıtlar nedeniyle işlem yapılamadı' });
+  }
+  // Model seviyesindeki dogrulama hatalari
+  if (err instanceof ValidationError) {
+    return res.status(400).json({
+      error: 'Geçersiz veri',
+      details: err.errors.map((e) => ({ field: e.path, message: e.message })),
+    });
+  }
   console.error(err);
-  res.status(500).json({ error: 'Sunucu hatası' });
+  return res.status(500).json({ error: 'Sunucu hatası' });
 });
 
 module.exports = app;
