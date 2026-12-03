@@ -4,12 +4,13 @@
   "description": "Otel Oda Rezervasyon Sistemi - API",
   "main": "src/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "jest --runInBand",
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "db:migrate": "sequelize-cli db:migrate",
     "db:seed": "sequelize-cli db:seed:all",
-    "db:reset": "sequelize-cli db:migrate:undo:all && sequelize-cli db:migrate && sequelize-cli db:seed:all"
+    "db:reset": "sequelize-cli db:migrate:undo:all && sequelize-cli db:migrate && sequelize-cli db:seed:all",
+    "db:migrate:test": "NODE_ENV=test sequelize-cli db:migrate"
   },
   "keywords": [],
   "author": "",
@@ -29,5 +30,14 @@
     "jest": "^30.5.2",
     "sequelize-cli": "^6.6.5",
     "supertest": "^7.3.2"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "setupFiles": [
+      "<rootDir>/tests/setup.js"
+    ],
+    "testMatch": [
+      "<rootDir>/tests/**/*.test.js"
+    ]
   }
 }

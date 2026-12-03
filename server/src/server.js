@@ -1,5 +1,5 @@
 // Uygulamanin giris noktasi: ortam degiskenlerini yukler ve sunucuyu baslatir.
-require('dotenv').config();
+require('dotenv').config({ quiet: true });
 const app = require('./app');
 
 // JWT gizli anahtari olmadan sunucu guvenli calisamaz; eksikse hemen dur.
