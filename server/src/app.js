@@ -6,6 +6,7 @@ const { ValidationError, UniqueConstraintError, ForeignKeyConstraintError } = re
 const authRoutes = require('./routes/auth');
 const roomTypeRoutes = require('./routes/roomTypes');
 const roomRoutes = require('./routes/rooms');
+const reservationRoutes = require('./routes/reservations');
 
 const app = express();
 
@@ -20,6 +21,7 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/room-types', roomTypeRoutes);
 app.use('/api/rooms', roomRoutes);
+app.use('/api/reservations', reservationRoutes);
 
 // Tanimsiz adresler icin 404
 app.use((req, res) => {
