@@ -4,6 +4,8 @@ const express = require('express');
 const cors = require('cors');
 const { ValidationError, UniqueConstraintError, ForeignKeyConstraintError } = require('sequelize');
 const authRoutes = require('./routes/auth');
+const roomTypeRoutes = require('./routes/roomTypes');
+const roomRoutes = require('./routes/rooms');
 
 const app = express();
 
@@ -16,6 +18,8 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/room-types', roomTypeRoutes);
+app.use('/api/rooms', roomRoutes);
 
 // Tanimsiz adresler icin 404
 app.use((req, res) => {
