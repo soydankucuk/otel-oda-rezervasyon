@@ -501,3 +501,25 @@ main { min-height: calc(100vh - 72px - 81px); }
   .fact:nth-child(even) { border-left: 1px solid var(--line); }
   .fact:nth-child(n + 3) { border-top: 1px solid var(--line); }
 }
+
+/* ---------- Rezervasyon formu ---------- */
+.booking-dates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s3);
+}
+
+.price-summary {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line);
+}
+
+.price-summary div { display: flex; justify-content: space-between; gap: var(--s3); }
+.price-summary dd { margin: 0; }
+.price-total { font-weight: 700; font-size: 20px; color: var(--brand); }
+
+.small-note { font-size: 12px; text-align: center; max-width: none; }

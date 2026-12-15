@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router-dom'
 import { api } from '../api/client'
 import { formatPrice, unescapeText } from '../utils/format'
 import NotFoundPage from './NotFoundPage'
+import ReservationForm from '../components/ReservationForm'
 
 export default function RoomDetailPage() {
   const { id } = useParams()
@@ -71,7 +72,7 @@ export default function RoomDetailPage() {
 
         <aside className="card stack booking-card" aria-label="Rezervasyon">
           <h2>{formatPrice(type.price_per_night)} <span className="muted per-night">/ gece</span></h2>
-          <p className="muted">Rezervasyon formu bir sonraki adımda eklenecek.</p>
+          <ReservationForm room={room} />
         </aside>
       </div>
     </section>
