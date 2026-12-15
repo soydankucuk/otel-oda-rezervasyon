@@ -1,9 +1,13 @@
-// Ana ekran: odalarin listesi.
+// Ana ekran: odalarin listesi + arama/filtre. Filtreler adres cubugundaki sorgudan okunur.
 import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { api } from '../api/client'
 import RoomCard from '../components/RoomCard'
+import RoomFilters from '../components/RoomFilters'
+import { FILTER_KEYS } from '../utils/filters'
 
 export default function RoomsPage() {
+  const [params, setParams] = useSearchParams()
   const [rooms, setRooms] = useState([])
   const [pagination, setPagination] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -13,7 +17,8 @@ export default function RoomsPage() {
     let cancelled = false
     setLoading(true)
     setError('')
-    api('/rooms', { query: { limit: 9 } })
+    const query = Object.fromEntries(FILTER_KEYS.map((k) => [k, params.get(k)]))
+    api('/rooms', { query: { ...query, limit: 9 } })
       .then((res) => {
         if (cancelled) return
         setRooms(res.data)
@@ -22,7 +27,19 @@ export default function RoomsPage() {
       .catch((err) => !cancelled && setError(err.message))
       .finally(() => !cancelled && setLoading(false))
     return () => { cancelled = true }
-  }, [])
+  }, [params])
+
+  // Bos alanlar adrese yazilmaz; filtre degisince 1. sayfaya donulur
+  const applyFilters = (values) => {
+    const next = new URLSearchParams()
+    for (const k of FILTER_KEYS) if (values[k]) next.set(k, values[k])
+    setParams(next)
+  }
+
+  // Tarih ve kisi secildiyse detay sayfasindaki rezervasyon formu dolu gelsin
+  const carry = new URLSearchParams()
+  for (const k of ['check_in', 'check_out', 'guests']) if (params.get(k)) carry.set(k, params.get(k))
+  const carrySearch = carry.toString() ? `?${carry}` : ''
 
   return (
     <section className="container page stack-lg">
@@ -30,6 +47,8 @@ export default function RoomsPage() {
         <h1>Konaklamanız için doğru odayı bulun</h1>
         <p className="muted">Tarih ve kişi sayısına göre boş odaları görün, fiyatları karşılaştırın, birkaç adımda ayırtın.</p>
       </div>
+
+      <RoomFilters key={params.toString()} params={params} onApply={applyFilters} />
 
       {error && <div className="alert alert-error" role="alert">{error}</div>}
 
@@ -42,10 +61,10 @@ export default function RoomsPage() {
         </div>
       ) : (
         <>
-          {pagination && <p className="mono muted result-count">{pagination.total} oda</p>}
+          {pagination && <p className="mono muted result-count">{pagination.total} oda{params.get('check_in') ? ' seçtiğiniz tarihlerde boş' : ''}</p>}
           <ul className="room-grid">
             {rooms.map((room) => (
-              <li key={room.id}><RoomCard room={room} /></li>
+              <li key={room.id}><RoomCard room={room} search={carrySearch} /></li>
             ))}
           </ul>
         </>

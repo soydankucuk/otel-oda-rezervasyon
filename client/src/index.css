@@ -398,3 +398,21 @@ main { min-height: calc(100vh - 72px - 81px); }
 .result-count { font-size: 12px; }
 
 .empty { align-items: flex-start; }
+
+/* ---------- Filtreler ---------- */
+.filters {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--s4);
+  align-items: end;
+}
+
+.filters-q { grid-column: span 2; }
+.filters-actions { grid-column: span 2; display: flex; gap: var(--s2); flex-wrap: wrap; }
+.filters-error { grid-column: 1 / -1; }
+
+@media (max-width: 960px) {
+  .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filters-q,
+  .filters-actions { grid-column: 1 / -1; }
+}
