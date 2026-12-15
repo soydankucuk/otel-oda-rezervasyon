@@ -4,7 +4,10 @@ import { useSearchParams } from 'react-router-dom'
 import { api } from '../api/client'
 import RoomCard from '../components/RoomCard'
 import RoomFilters from '../components/RoomFilters'
+import Pagination from '../components/Pagination'
 import { FILTER_KEYS } from '../utils/filters'
+
+const PAGE_SIZE = 9
 
 export default function RoomsPage() {
   const [params, setParams] = useSearchParams()
@@ -18,7 +21,7 @@ export default function RoomsPage() {
     setLoading(true)
     setError('')
     const query = Object.fromEntries(FILTER_KEYS.map((k) => [k, params.get(k)]))
-    api('/rooms', { query: { ...query, limit: 9 } })
+    api('/rooms', { query: { ...query, page: params.get('page'), limit: PAGE_SIZE } })
       .then((res) => {
         if (cancelled) return
         setRooms(res.data)
@@ -36,6 +39,14 @@ export default function RoomsPage() {
     setParams(next)
   }
 
+  const goToPage = (p) => {
+    const next = new URLSearchParams(params)
+    if (p > 1) next.set('page', p)
+    else next.delete('page')
+    setParams(next)
+    window.scrollTo({ top: 0 })
+  }
+
   // Tarih ve kisi secildiyse detay sayfasindaki rezervasyon formu dolu gelsin
   const carry = new URLSearchParams()
   for (const k of ['check_in', 'check_out', 'guests']) if (params.get(k)) carry.set(k, params.get(k))
@@ -48,7 +59,7 @@ export default function RoomsPage() {
         <p className="muted">Tarih ve kişi sayısına göre boş odaları görün, fiyatları karşılaştırın, birkaç adımda ayırtın.</p>
       </div>
 
-      <RoomFilters key={params.toString()} params={params} onApply={applyFilters} />
+      <RoomFilters key={FILTER_KEYS.map((k) => params.get(k)).join('|')} params={params} onApply={applyFilters} />
 
       {error && <div className="alert alert-error" role="alert">{error}</div>}
 
@@ -67,6 +78,7 @@ export default function RoomsPage() {
               <li key={room.id}><RoomCard room={room} search={carrySearch} /></li>
             ))}
           </ul>
+          <Pagination page={pagination?.page || 1} totalPages={pagination?.totalPages} onChange={goToPage} />
         </>
       )}
     </section>
