@@ -1,6 +1,8 @@
 // Yonetim paneli (yalnizca admin). Alt sayfalar: odalar ve oda tipleri.
 import { NavLink, Navigate, Route, Routes } from 'react-router-dom'
 import RoomTypesAdmin from './RoomTypesAdmin'
+import RoomsAdmin from './RoomsAdmin'
+import RoomFormPage from './RoomFormPage'
 
 export default function AdminPage() {
   return (
@@ -12,11 +14,15 @@ export default function AdminPage() {
       </div>
 
       <nav className="tabs" aria-label="Yönetim bölümleri">
+        <NavLink to="/admin/odalar" className="tab">Odalar</NavLink>
         <NavLink to="/admin/oda-tipleri" className="tab">Oda tipleri</NavLink>
       </nav>
 
       <Routes>
-        <Route index element={<Navigate to="oda-tipleri" replace />} />
+        <Route index element={<Navigate to="odalar" replace />} />
+        <Route path="odalar" element={<RoomsAdmin />} />
+        <Route path="odalar/yeni" element={<RoomFormPage />} />
+        <Route path="odalar/:id" element={<RoomFormPage />} />
         <Route path="oda-tipleri" element={<RoomTypesAdmin />} />
         <Route path="*" element={<Navigate to="/admin" replace />} />
       </Routes>
