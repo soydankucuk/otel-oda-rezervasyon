@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import usePageTitle from '../hooks/usePageTitle'
 
 function validate(form) {
   const errors = {}
@@ -24,6 +25,7 @@ const FIELDS = [
 ]
 
 export default function RegisterPage() {
+  usePageTitle('Kayıt ol')
   const { user, register } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()

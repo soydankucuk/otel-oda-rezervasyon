@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { api } from '../api/client'
+import usePageTitle from '../hooks/usePageTitle'
 import RoomCard from '../components/RoomCard'
 import RoomFilters from '../components/RoomFilters'
 import Pagination from '../components/Pagination'
@@ -11,6 +12,7 @@ const PAGE_SIZE = 9
 
 export default function RoomsPage() {
   const [params, setParams] = useSearchParams()
+  usePageTitle('Odalar')
   const [rooms, setRooms] = useState([])
   const [pagination, setPagination] = useState(null)
   const [loading, setLoading] = useState(true)

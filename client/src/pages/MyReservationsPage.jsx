@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { api } from '../api/client'
+import usePageTitle from '../hooks/usePageTitle'
 import { useAuth } from '../context/AuthContext'
 import Pagination from '../components/Pagination'
 import { formatDate, formatPrice, isoDate, nightsBetween, unescapeText } from '../utils/format'
@@ -72,6 +73,7 @@ function ReservationItem({ r, showGuest, onCancelled }) {
 
 export default function MyReservationsPage() {
   const { isAdmin } = useAuth()
+  usePageTitle(isAdmin ? 'Tüm rezervasyonlar' : 'Rezervasyonlarım')
   const location = useLocation()
   const [params, setParams] = useSearchParams()
   const status = params.get('status') || ''

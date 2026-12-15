@@ -2,8 +2,10 @@
 import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import usePageTitle from '../hooks/usePageTitle'
 
 export default function LoginPage() {
+  usePageTitle('Giriş')
   const { user, login } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()

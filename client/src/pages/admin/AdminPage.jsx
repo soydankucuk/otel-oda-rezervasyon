@@ -3,8 +3,10 @@ import { NavLink, Navigate, Route, Routes } from 'react-router-dom'
 import RoomTypesAdmin from './RoomTypesAdmin'
 import RoomsAdmin from './RoomsAdmin'
 import RoomFormPage from './RoomFormPage'
+import usePageTitle from '../../hooks/usePageTitle'
 
 export default function AdminPage() {
+  usePageTitle('Yönetim')
   return (
     <section className="container page stack-lg">
       <div className="stack">

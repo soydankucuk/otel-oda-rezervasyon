@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api } from '../api/client'
+import usePageTitle from '../hooks/usePageTitle'
 import { formatPrice, unescapeText } from '../utils/format'
 import NotFoundPage from './NotFoundPage'
 import ReservationForm from '../components/ReservationForm'
@@ -11,6 +12,7 @@ export default function RoomDetailPage() {
   const [room, setRoom] = useState(null)
   const [status, setStatus] = useState('loading') // loading | ready | notfound | error
   const [error, setError] = useState('')
+  usePageTitle(room ? `Oda ${room.room_number}` : 'Oda')
 
   useEffect(() => {
     let cancelled = false

@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
+import usePageTitle from '../hooks/usePageTitle'
 
 export default function NotFoundPage() {
+  usePageTitle('Sayfa bulunamadı')
   return (
     <section className="container page stack">
       <span className="chip">404</span>
