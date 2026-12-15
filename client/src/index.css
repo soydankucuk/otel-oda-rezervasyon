@@ -342,3 +342,59 @@ main { min-height: calc(100vh - 72px - 81px); }
 }
 
 .auth-switch { font-size: 14px; }
+
+/* ---------- Oda listesi ---------- */
+.room-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--s4);
+}
+
+.room-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+  transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+.room-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.04);
+}
+
+.room-card-top,
+.room-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  flex-wrap: wrap;
+}
+
+.room-card-desc {
+  flex: 1;
+  font-size: 14px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.room-card-bottom {
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.room-price strong { font-size: 20px; color: var(--brand); }
+
+.result-count { font-size: 12px; }
+
+.empty { align-items: flex-start; }
