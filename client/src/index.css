@@ -523,3 +523,69 @@ main { min-height: calc(100vh - 72px - 81px); }
 .price-total { font-weight: 700; font-size: 20px; color: var(--brand); }
 
 .small-note { font-size: 12px; text-align: center; max-width: none; }
+
+/* ---------- Rezervasyonlarim ---------- */
+.tabs {
+  display: inline-flex;
+  gap: var(--s1);
+  padding: var(--s1);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  width: fit-content;
+}
+
+.tab {
+  min-height: 36px;
+  padding: 0 var(--s4);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.tab:hover { color: var(--text); }
+.tab.is-active { background: var(--brand); color: var(--bg); }
+
+.res-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+.res-item {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s5);
+  flex-wrap: wrap;
+}
+
+.res-main { display: flex; flex-direction: column; gap: var(--s2); min-width: 0; }
+.res-main h3 a { text-decoration: none; }
+.res-main h3 a:hover { text-decoration: underline; }
+.res-dates { font-size: 14px; }
+.res-guest { font-size: 14px; }
+
+.res-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+
+.res-price { font-size: 20px; color: var(--brand); }
+.res-confirm { justify-content: flex-end; font-size: 14px; }
+
+.alert.row { justify-content: space-between; }
+
+@media (max-width: 600px) {
+  .res-side { align-items: flex-start; width: 100%; }
+  .res-confirm { justify-content: flex-start; }
+}
