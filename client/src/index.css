@@ -333,3 +333,12 @@ main { min-height: calc(100vh - 72px - 81px); }
   padding: var(--s6) 0;
   font-size: 12px;
 }
+
+/* ---------- Giris / kayit ---------- */
+.auth-page {
+  display: grid;
+  gap: var(--s6);
+  max-width: 480px;
+}
+
+.auth-switch { font-size: 14px; }
