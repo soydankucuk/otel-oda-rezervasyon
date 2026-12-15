@@ -254,3 +254,82 @@ textarea.input { min-height: 96px; resize: vertical; }
     animation: none !important;
   }
 }
+
+/* ---------- Ust menu ve sayfa iskeleti ---------- */
+.skip-link {
+  position: absolute;
+  left: var(--s4);
+  top: -48px;
+  padding: var(--s2) var(--s4);
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 999px;
+  z-index: 10;
+}
+.skip-link:focus { top: var(--s2); }
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+  min-height: 72px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--brand);
+  text-decoration: none;
+}
+
+.logo-mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--brand);
+  color: var(--accent);
+  font-size: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .logo-mark { background: var(--surface); border: 1px solid var(--line); }
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+}
+
+.nav a:not(.btn) {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav a:not(.btn):hover,
+.nav a.active { color: var(--text); }
+.nav a.active { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+
+.nav-user { font-size: 12px; color: var(--muted); }
+
+main { min-height: calc(100vh - 72px - 81px); }
+
+.page { padding-top: var(--s7); padding-bottom: var(--s8); }
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: var(--s6) 0;
+  font-size: 12px;
+}
