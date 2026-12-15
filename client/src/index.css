@@ -495,7 +495,7 @@ main { min-height: calc(100vh - 72px - 81px); }
 .per-night { font-size: 16px; font-weight: 400; letter-spacing: 0; }
 
 @media (max-width: 900px) {
-  .detail-grid { grid-template-columns: 1fr; gap: var(--s6); }
+  .detail-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
   .booking-card { position: static; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fact + .fact { border-left: 0; }
@@ -506,9 +506,11 @@ main { min-height: calc(100vh - 72px - 81px); }
 /* ---------- Rezervasyon formu ---------- */
 .booking-dates {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--s3);
 }
+
+.input { min-width: 0; }
 
 .price-summary {
   margin: 0;
@@ -666,3 +668,36 @@ main { min-height: calc(100vh - 72px - 81px); }
 .radio input { accent-color: var(--brand); width: 18px; height: 18px; margin: 0; }
 .radio:has(input:checked) { border-color: var(--brand); }
 .field .radio { font-family: var(--font-sans); font-size: 14px; letter-spacing: 0; color: var(--text); }
+
+/* ---------- Telefon menusu ---------- */
+.menu-toggle { display: none; }
+
+@media (max-width: 760px) {
+  .header-inner { flex-wrap: wrap; min-height: 64px; padding-top: var(--s3); padding-bottom: var(--s3); }
+  .menu-toggle { display: inline-flex; }
+
+  .nav {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding-bottom: var(--s2);
+  }
+
+  .nav.is-open { display: flex; }
+
+  .nav a:not(.btn) {
+    padding: var(--s3) 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-user { padding: var(--s3) 0; }
+  .nav .btn { margin-top: var(--s2); }
+
+  h1 { font-size: 28px; }
+  h2 { font-size: 20px; }
+  .lead { font-size: 16px; }
+  .page { padding-top: var(--s6); padding-bottom: var(--s7); }
+  .stack-lg { gap: var(--s5); }
+}

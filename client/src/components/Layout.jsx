@@ -1,10 +1,20 @@
 // Tum sayfalarda ortak: ust menu + sayfa icerigi + alt bilgi
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 
 export default function Layout() {
   const { user, isAdmin, logout } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [menuPath, setMenuPath] = useState(location.pathname)
+
+  // Sayfa degisince telefondaki menu kapansin
+  if (menuPath !== location.pathname) {
+    setMenuPath(location.pathname)
+    setMenuOpen(false)
+  }
 
   const handleLogout = () => {
     logout()
@@ -20,9 +30,13 @@ export default function Layout() {
             <span className="logo-mark" aria-hidden="true">H</span>
             Otel Rezervasyon
           </Link>
-          <nav className="nav" aria-label="Ana menü">
+          <button type="button" className="menu-toggle btn btn-secondary btn-sm" aria-expanded={menuOpen}
+            aria-controls="ana-menu" onClick={() => setMenuOpen((o) => !o)}>
+            {menuOpen ? 'Kapat' : 'Menü'}
+          </button>
+          <nav id="ana-menu" className={`nav${menuOpen ? ' is-open' : ''}`} aria-label="Ana menü">
             <NavLink to="/" end>Odalar</NavLink>
-            {user && <NavLink to="/rezervasyonlarim">Rezervasyonlarım</NavLink>}
+            {user && <NavLink to="/rezervasyonlarim">{isAdmin ? 'Rezervasyonlar' : 'Rezervasyonlarım'}</NavLink>}
             {isAdmin && <NavLink to="/admin">Yönetim</NavLink>}
             {user ? (
               <>
