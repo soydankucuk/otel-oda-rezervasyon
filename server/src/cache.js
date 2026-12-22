@@ -22,7 +22,11 @@ async function connect() {
     if (message !== lastError) console.warn('Redis hatası, önbellek devre dışı:', message);
     lastError = message;
   });
-  client.on('ready', () => { lastError = ''; });
+  client.on('ready', () => {
+    lastError = '';
+    // Baglanti yokken veri degismis olabilir: her (yeniden) baglanmada eski kayitlar gecersiz sayilir
+    invalidate();
+  });
   await client.connect();
 }
 

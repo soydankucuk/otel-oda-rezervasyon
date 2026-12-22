@@ -9,7 +9,7 @@ if (!process.env.JWT_SECRET) {
   process.exit(1);
 }
 
-// Beklenmez: Redis kapaliysa sunucu yine acilir, arka planda yeniden baglanmayi dener
+// Baglanti beklenmez (await yok): Redis kapaliysa sunucu yine acilir, arka planda yeniden baglanmayi dener
 cache.connect().catch((err) => console.warn('Redis bağlantısı kurulamadı:', err.message));
 
 const PORT = process.env.PORT || 4000;
