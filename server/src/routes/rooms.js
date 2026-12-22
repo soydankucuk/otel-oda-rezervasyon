@@ -4,6 +4,7 @@ const express = require('express');
 const { body, param, query, matchedData } = require('express-validator');
 const { Op } = require('sequelize');
 const { Room, RoomType, Reservation } = require('../models');
+const cache = require('../cache');
 const validate = require('../middleware/validate');
 const { authenticate, requireRole } = require('../middleware/auth');
 
@@ -34,12 +35,9 @@ const listRules = [
   query('limit').optional().isInt({ min: 1, max: 50 }).withMessage('Sayfa boyutu 1-50 olmalı').toInt(),
 ];
 
-// GET /api/rooms
-router.get('/', listRules, validate, async (req, res) => {
-  // Express 5'te req.query degistirilemez; dogrulanmis ve sayiya cevrilmis degerler matchedData'dan okunur
-  const { q, room_type_id, min_price, max_price, guests, check_in, check_out, ...rest } = matchedData(req, { locations: ['query'] });
-  const page = rest.page || 1;
-  const limit = rest.limit || 10;
+// Verilen filtrelere uyan odalari veritabanindan getirir
+async function findRooms(filters) {
+  const { q, room_type_id, min_price, max_price, guests, check_in, check_out, page, limit } = filters;
 
   const where = {};
   if (q) {
@@ -77,10 +75,17 @@ router.get('/', listRules, validate, async (req, res) => {
     offset: (page - 1) * limit,
   });
 
-  res.status(200).json({
+  return {
     data: rows,
     pagination: { page, limit, total: count, totalPages: Math.ceil(count / limit) },
-  });
+  };
+}
+
+// GET /api/rooms
+router.get('/', listRules, validate, async (req, res) => {
+  // Express 5'te req.query degistirilemez; dogrulanmis ve sayiya cevrilmis degerler matchedData'dan okunur
+  const filters = { page: 1, limit: 10, ...matchedData(req, { locations: ['query'] }) };
+  await cache.sendCached(res, 'rooms', filters, () => findRooms(filters));
 });
 
 // GET /api/rooms/:id
@@ -120,6 +125,7 @@ async function ensureType(id, res) {
 router.post('/', adminOnly, roomRules(false), validate, async (req, res) => {
   if (!(await ensureType(req.body.room_type_id, res))) return undefined;
   const room = await Room.create(pick(req.body));
+  await cache.invalidate();
   return res.status(201).json(room);
 });
 
@@ -129,6 +135,7 @@ router.put('/:id', adminOnly, idRule, roomRules(true), validate, async (req, res
   if (!room) return res.status(404).json({ error: 'Oda bulunamadı' });
   if (!(await ensureType(req.body.room_type_id, res))) return undefined;
   await room.update(pick(req.body));
+  await cache.invalidate();
   return res.status(200).json(room);
 });
 
@@ -137,6 +144,7 @@ router.delete('/:id', adminOnly, idRule, validate, async (req, res) => {
   const room = await Room.findByPk(req.params.id);
   if (!room) return res.status(404).json({ error: 'Oda bulunamadı' });
   await room.destroy();
+  await cache.invalidate();
   return res.status(204).end();
 });
 

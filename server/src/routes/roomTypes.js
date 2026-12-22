@@ -2,6 +2,7 @@
 const express = require('express');
 const { body, param } = require('express-validator');
 const { RoomType } = require('../models');
+const cache = require('../cache');
 const validate = require('../middleware/validate');
 const { authenticate, requireRole } = require('../middleware/auth');
 
@@ -31,8 +32,7 @@ function pick(src) {
 
 // GET /api/room-types
 router.get('/', async (req, res) => {
-  const types = await RoomType.findAll({ order: [['price_per_night', 'ASC']] });
-  res.status(200).json(types);
+  await cache.sendCached(res, 'room-types', {}, () => RoomType.findAll({ order: [['price_per_night', 'ASC']] }));
 });
 
 // GET /api/room-types/:id
@@ -45,6 +45,7 @@ router.get('/:id', idRule, validate, async (req, res) => {
 // POST /api/room-types (admin)
 router.post('/', adminOnly, typeRules(false), validate, async (req, res) => {
   const type = await RoomType.create(pick(req.body));
+  await cache.invalidate();
   res.status(201).json(type);
 });
 
@@ -53,6 +54,7 @@ router.put('/:id', adminOnly, idRule, typeRules(true), validate, async (req, res
   const type = await RoomType.findByPk(req.params.id);
   if (!type) return res.status(404).json({ error: 'Oda tipi bulunamadı' });
   await type.update(pick(req.body));
+  await cache.invalidate();
   return res.status(200).json(type);
 });
 
@@ -61,6 +63,7 @@ router.delete('/:id', adminOnly, idRule, validate, async (req, res) => {
   const type = await RoomType.findByPk(req.params.id);
   if (!type) return res.status(404).json({ error: 'Oda tipi bulunamadı' });
   await type.destroy();
+  await cache.invalidate();
   return res.status(204).end();
 });
 

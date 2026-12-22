@@ -4,6 +4,7 @@ const express = require('express');
 const { body, param, query, matchedData } = require('express-validator');
 const { Op } = require('sequelize');
 const { sequelize, Reservation, Room, RoomType, User } = require('../models');
+const cache = require('../cache');
 const validate = require('../middleware/validate');
 const { authenticate } = require('../middleware/auth');
 
@@ -140,6 +141,8 @@ router.post(
       return { status: 201, body: created };
     });
 
+    // Islem tamamlandiktan (commit) sonra: musait oda listeleri degisti
+    if (result.status === 201) await cache.invalidate();
     res.status(result.status).json(result.body);
   },
 );
@@ -153,6 +156,7 @@ router.patch('/:id/cancel', idRule, validate, async (req, res) => {
     return;
   }
   await reservation.update({ status: 'cancelled' });
+  await cache.invalidate();
   res.status(200).json(reservation);
 });
 
